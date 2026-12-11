@@ -1,45 +1,195 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QUASTOR</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      color: white;
-      background: linear-gradient(#172b50, #101522);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-    h1 {
-      color: #ffd45c;
-      font-size: 48px;
-      margin-bottom: 5px;
-    }
-    p { font-size: 18px; }
-    button {
-      background: #e8a936;
-      color: #202033;
-      border: 0;
-      border-radius: 12px;
-      padding: 15px 35px;
-      font-size: 20px;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUASTOR</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(#142849,#101426);
+ text-align:center;
+}
+header{
+ padding:18px 10px;
+ background:#0b1730;
+ border-bottom:3px solid #dcae45;
+}
+h1{color:#ffd45c;font-size:38px;margin:5px}
+.subtitle{color:#e8d6a5;font-size:13px}
+#home{padding:18px}
+.castle{
+ margin:20px auto;
+ max-width:500px;
+ min-height:220px;
+ padding:25px 10px;
+ border:3px solid #dcae45;
+ border-radius:20px;
+ background:linear-gradient(#456d91,#243451);
+ font-size:90px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+}
+.castle small{font-size:15px;color:#ffe7a0}
+button{
+ background:linear-gradient(#ffd66c,#d89428);
+ color:#30200c;
+ border:2px solid #fff0b0;
+ border-radius:12px;
+ padding:14px 22px;
+ margin:7px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ max-width:500px;
+ margin:15px auto;
+}
+.menu button{min-height:75px}
+.panel{
+ display:none;
+ padding:20px;
+ max-width:550px;
+ margin:auto;
+}
+.panel h2{color:#ffd45c}
+.character{
+ background:#263c5d;
+ border:2px solid #dcae45;
+ border-radius:14px;
+ padding:14px;
+ margin:10px;
+ font-size:18px;
+}
+.back{background:#61758c;color:white}
+footer{padding:20px;color:#b9c5d8;font-size:12px}
+</style>
 </head>
 <body>
-  <h1>🏰 QUASTOR 🐉</h1>
-  <p>Caímos como reyes. Volveremos como leyendas.</p>
-  <p>¡Nuestro reino espera ser reconstruido!</p>
-  <button onclick="alert('¡Bienvenido a QUASTOR!')">JUGAR</button>
+
+<header>
+<h1>🏰 QUASTOR 🐉</h1>
+<div class="subtitle">CAÍMOS COMO REYES. VOLVEREMOS COMO LEYENDAS.</div>
+</header>
+
+<main id="home">
+<div class="castle">
+🏰
+<small>Tu reino está esperando ser reconstruido</small>
+</div>
+
+<h2>¡Bienvenido, comandante!</h2>
+<p>Tu aventura comienza aquí.</p>
+
+<button onclick="show('reino')">⚔️ JUGAR</button>
+
+<div class="menu">
+<button onclick="show('reino')">🏰 REINO</button>
+<button onclick="show('arena')">🏆 ARENA</button>
+<button onclick="show('heroes')">🦸 HÉROES</button>
+<button onclick="show('tienda')">🛒 TIENDA</button>
+</div>
+
+<p>🪙 Monedas: <span id="coins">5</span></p>
+</main>
+
+<section class="panel" id="reino">
+<h2>🏰 TU REINO</h2>
+<div class="castle">🏚️<small>Castillo en ruinas · Nivel 1</small></div>
+<p>¡Reconstruye tu antiguo reino!</p>
+<p>🪙 Monedas: <span id="coins2">5</span></p>
+<button onclick="build()">🔨 Mejorar castillo (5 monedas)</button>
+<button onclick="show('arena')">⚔️ Ir a la Arena</button>
+<button class="back" onclick="show('home')">⬅ VOLVER</button>
+</section>
+
+<section class="panel" id="arena">
+<h2>🏆 ARENA</h2>
+<p>¡Elige tu modo de competición!</p>
+<div class="character">🏅 <b>Strike Arena</b><br>Competición deportiva</div>
+<div class="character">🛡️ <b>Titán Clash</b><br>Batallas 5 contra 5</div>
+<div class="character">🏎️ <b>Turbo Chaos</b><br>Carreras · Hasta 8 jugadores</div>
+<div class="character">🌴 <b>Last Island</b><br>Supervivencia · Hasta 10 jugadores</div>
+<p>Las partidas multijugador estarán disponibles cuando conectemos los servidores.</p>
+<button class="back" onclick="show('home')">⬅ VOLVER</button>
+</section>
+
+<section class="panel" id="heroes">
+<h2>🦸 TUS HÉROES</h2>
+<div class="character">🛡️ Caballero<br>Habilidad: Escudo gigante</div>
+<div class="character">🏹 Arquero<br>Habilidad: Lluvia de flechas</div>
+<div class="character">🧙 Mago<br>Habilidad: Tormenta mágica</div>
+<div class="character">🐉 Dragón<br>Habilidad: Vuelo especial</div>
+<div class="character">🗿 Titán<br>Habilidad: Golpe sísmico</div>
+<button class="back" onclick="show('home')">⬅ VOLVER</button>
+</section>
+
+<section class="panel" id="tienda">
+<h2>🛒 TIENDA</h2>
+<p>🪙 Monedas: <span id="coins3">5</span></p>
+<div class="character">
+📦 Cofre de madera<br>50 monedas
+<button onclick="chest(50)">Conseguir</button>
+</div>
+<div class="character">
+🥈 Cofre de plata<br>100 monedas
+<button onclick="chest(100)">Conseguir</button>
+</div>
+<div class="character">
+🥇 Cofre de oro<br>200 monedas
+<button onclick="chest(200)">Conseguir</button>
+</div>
+<button class="back" onclick="show('home')">⬅ VOLVER</button>
+</section>
+
+<footer>QUASTOR · Una nueva leyenda está a punto de comenzar.</footer>
+
+<script>
+let coins=5;
+function show(id){
+ document.getElementById('home').style.display='none';
+ document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+ if(id==='home'){
+  document.getElementById('home').style.display='block';
+ }else{
+  document.getElementById(id).style.display='block';
+ }
+}
+function updateCoins(){
+ ['coins','coins2','coins3'].forEach(id=>{
+  document.getElementById(id).textContent=coins;
+ });
+}
+function build(){
+ if(coins>=5){
+  coins-=5;
+  updateCoins();
+  alert('¡Has mejorado tu castillo! 🏰');
+ }else{
+  alert('Necesitas más monedas.');
+ }
+}
+function chest(price){
+ if(coins>=price){
+  coins-=price;
+  updateCoins();
+  alert('¡Has abierto un cofre! 🎁 Esta es una recompensa de prueba.');
+ }else{
+  alert('¡No tienes suficientes monedas!');
+ }
+}
+</script>
 </body>
 </html>
