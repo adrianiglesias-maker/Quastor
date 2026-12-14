@@ -1,247 +1,433 @@
 
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QUASTOR</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#17243a;color:white;text-align:center}
-header{background:#263d5b;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-h1{margin:0;color:#ffd45c;font-size:30px}
-button{border:0;border-radius:12px;padding:12px 17px;margin:5px;background:#ffc94f;color:#39250c;font-weight:bold;font-size:15px;cursor:pointer}
-button:active{transform:scale(.97)}
-.panel{background:#263d5b;border:2px solid #49698c;border-radius:18px;padding:18px;margin:14px auto;max-width:700px}
-.castle{font-size:100px;margin:15px}
-.small{color:#c6d6e8}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px}
-section{display:none;padding:10px}
-section.active{display:block}
-.mode{background:#304d70;border-radius:14px;padding:15px;margin:12px auto;max-width:500px}
-#game{max-width:650px;margin:auto}
-.stat{font-size:20px;color:#ffdc76}
+body{
+ margin:0;
+ background:#172d4c;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+button{cursor:pointer;font-weight:bold}
+#home{
+ width:100%;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:flex-start;
+ background:#2585e9;
+}
+.home-screen{
+ position:relative;
+ width:100%;
+ max-width:1648px;
+ aspect-ratio:1648 / 928;
+}
+.home-screen img{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+}
+.hotspot{
+ position:absolute;
+ border:0;
+ background:transparent;
+ border-radius:20px;
+}
+.hotspot:focus-visible{
+ outline:4px solid white;
+ background:#ffffff22;
+}
+#play{left:2.5%;top:79.5%;width:27.5%;height:18%}
+#heroes{left:31%;top:79.5%;width:19%;height:18%}
+#shop{left:51.5%;top:79.5%;width:19%;height:18%}
+#kingdom{left:72%;top:79.5%;width:20%;height:18%}
+#settings{right:1.5%;top:1.5%;width:5.5%;height:11%}
+
+.page{
+ display:none;
+ min-height:100vh;
+ padding:20px;
+ background:linear-gradient(#2c6498,#14243b);
+}
+.page.active{display:block}
+.panel{
+ max-width:650px;
+ margin:20px auto;
+ padding:20px;
+ background:#294b70;
+ border:3px solid #6386a8;
+ border-radius:20px;
+}
+.page button{
+ border:0;
+ border-radius:12px;
+ padding:13px 20px;
+ margin:7px;
+ background:#ffc94f;
+ color:#38250b;
+ font-size:16px;
+}
+.back{background:#536d8b!important;color:white!important}
+.mode{
+ max-width:500px;
+ margin:12px auto;
+ padding:15px;
+ background:#365d85;
+ border-radius:16px;
+}
+#gameStats{font-size:21px;color:#ffe27b;margin:18px}
+@media(max-width:600px){
+ .home-screen{width:100%;aspect-ratio:1648 / 928}
+ .page{padding:10px}
+ .panel{padding:13px}
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>🏰 QUASTOR</h1>
-<div>🪙 <span id="coins">100</span></div>
-</header>
+<!-- INICIO: IMAGEN ORIGINAL DE QUASTOR -->
+<div id="home">
+ <div class="home-screen">
+  <img src="inicio-quastor.png" alt="Pantalla principal de QUASTOR">
 
-<nav>
-<button onclick="show('home')">🏠 Inicio</button>
-<button onclick="show('kingdom')">🏰 Reino</button>
-<button onclick="show('arena')">⚔️ Arena</button>
-<button onclick="show('heroes')">🦸 Héroes</button>
-<button onclick="show('shop')">🛒 Tienda</button>
-</nav>
-
-<section id="home" class="active">
-<div class="panel">
-<h2>¡Caímos como reyes. Volveremos como leyendas!</h2>
-<div class="castle" id="homeCastle">🏚️</div>
-<p>Un meteorito destruyó tu poderoso reino.</p>
-<p>¡Reconstrúyelo, consigue héroes y conviértete en una leyenda!</p>
-<button onclick="show('arena')">⚔️ JUGAR</button>
-<button onclick="show('kingdom')">🏰 MEJORAR MI REINO</button>
+  <!-- ZONAS INVISIBLES SOBRE LOS BOTONES DE LA IMAGEN -->
+  <button class="hotspot" id="play" aria-label="Jugar" onclick="openPage('arena')"></button>
+  <button class="hotspot" id="heroes" aria-label="Personajes" onclick="openPage('heroes')"></button>
+  <button class="hotspot" id="shop" aria-label="Tienda" onclick="openPage('shop')"></button>
+  <button class="hotspot" id="kingdom" aria-label="Reino" onclick="openPage('kingdom')"></button>
+  <button class="hotspot" id="settings" aria-label="Ajustes" onclick="openPage('settings')"></button>
+ </div>
 </div>
+
+<!-- REINO -->
+<section id="kingdom" class="page">
+ <div class="panel">
+  <h1>🏰 TU REINO</h1>
+  <div id="castle" style="font-size:100px">🏚️</div>
+  <h2 id="castleName">Castillo en ruinas</h2>
+  <p>Nivel: <span id="level">1</span></p>
+  <p>Soldados: <span id="soldiers">3</span></p>
+  <p>Monedas: 🪙 <span class="coins">100</span></p>
+  <button onclick="upgrade()">🔨 Mejorar castillo</button>
+  <button onclick="recruit()">🛡️ Reclutar soldado (20 monedas)</button>
+  <p id="kingdomMessage"></p>
+  <button class="back" onclick="goHome()">⬅ VOLVER AL INICIO</button>
+ </div>
 </section>
 
-<section id="kingdom">
-<div class="panel">
-<h2>🏰 TU REINO</h2>
-<div class="castle" id="castle">🏚️</div>
-<h3 id="castleName">Castillo en ruinas</h3>
-<p>Nivel del castillo: <span id="level">1</span></p>
-<p>Soldados: <span id="soldiers">3</span></p>
-<button onclick="upgrade()">🔨 Mejorar castillo (50 × nivel)</button>
-<button onclick="recruit()">🛡️ Reclutar soldado (20 monedas)</button>
-<p class="small">Cada mejora aumenta el nivel y cambia el aspecto de tu castillo.</p>
-</div>
-<div class="panel">
-<h3>🛡️ Tus defensas</h3>
-<p>Las defensas se podrán ampliar en próximas versiones.</p>
-</div>
+<!-- ARENA -->
+<section id="arena" class="page">
+ <h1>⚔️ ARENA</h1>
+ <p>¡Elige tu modo de juego!</p>
+
+ <div class="mode">
+  <h2>🏆 Strike Arena</h2>
+  <p>Consigue 5 puntos antes que tu rival.</p>
+  <button onclick="startGame('strike')">JUGAR</button>
+ </div>
+
+ <div class="mode">
+  <h2>🗿 Titán Clash</h2>
+  <p>Batalla de equipos 5 contra 5.</p>
+  <button onclick="startGame('titan')">JUGAR</button>
+ </div>
+
+ <div class="mode">
+  <h2>🏎️ Turbo Chaos</h2>
+  <p>¡Llega a 100 metros antes que tu rival!</p>
+  <button onclick="startGame('turbo')">JUGAR</button>
+ </div>
+
+ <div class="mode">
+  <h2>🏝️ Last Island</h2>
+  <p>¡Sobrevive a seis rondas!</p>
+  <button onclick="startGame('island')">JUGAR</button>
+ </div>
+
+ <button class="back" onclick="goHome()">⬅ VOLVER</button>
 </section>
 
-<section id="arena">
-<h2>⚔️ ARENA</h2>
-<p>¡Elige tu modo de juego!</p>
-<div class="mode">
-<h3>🏆 Strike Arena</h3>
-<p>Compite consiguiendo puntos. ¡Gana quien llegue primero a 5!</p>
-<button onclick="startGame('strike')">JUGAR</button>
-</div>
-<div class="mode">
-<h3>🗿 Titán Clash</h3>
-<p>Batalla por equipos: 5 contra 5. ¡Tu equipo debe llegar a 5 puntos!</p>
-<button onclick="startGame('titan')">JUGAR</button>
-</div>
-<div class="mode">
-<h3>🏎️ Turbo Chaos</h3>
-<p>Una carrera frenética. ¡Llega a los 100 metros antes que tu rival!</p>
-<button onclick="startGame('turbo')">JUGAR</button>
-</div>
-<div class="mode">
-<h3>🏝️ Last Island</h3>
-<p>Sobrevive a seis rondas en una isla llena de peligros.</p>
-<button onclick="startGame('island')">JUGAR</button>
-</div>
+<!-- PERSONAJES -->
+<section id="heroes" class="page">
+ <div class="panel">
+  <h1>🦸 PERSONAJES</h1>
+  <p style="font-size:60px">🛡️ 🏹 🧙 🐉 🗿</p>
+  <p>Caballero · Arquero · Mago · Dragón · Titán</p>
+  <p>Próximamente podrás desbloquear héroes, conseguir fragmentos y utilizar sus habilidades.</p>
+  <button class="back" onclick="goHome()">⬅ VOLVER</button>
+ </div>
 </section>
 
-<section id="heroes">
-<div class="panel">
-<h2>🦸 HÉROES</h2>
-<p>Tu colección de personajes crecerá a medida que avances.</p>
-<div style="font-size:55px">🛡️ 🏹 🧙 🐉 🗿</div>
-<p>Caballero · Arquero · Mago · Dragón · Titán</p>
-<p class="small">Próximamente podrás desbloquear héroes, conseguir fragmentos y utilizar sus habilidades.</p>
-</div>
+<!-- TIENDA -->
+<section id="shop" class="page">
+ <div class="panel">
+  <h1>🎁 TIENDA</h1>
+  <p>🪙 Monedas: <span class="coins">100</span></p>
+  <h2>🪵 Cofre de madera</h2>
+  <p>Precio: 50 monedas</p>
+  <button onclick="chest(50)">ABRIR COFRE</button>
+  <h2>✨ Cofre especial</h2>
+  <p>Precio: 100 monedas</p>
+  <button onclick="chest(100)">ABRIR COFRE ESPECIAL</button>
+  <p id="shopMessage"></p>
+  <button class="back" onclick="goHome()">⬅ VOLVER</button>
+ </div>
 </section>
 
-<section id="shop">
-<div class="panel">
-<h2>🛒 TIENDA</h2>
-<p>🎁 Cofre de madera: 50 monedas</p>
-<button onclick="chest(50)">ABRIR COFRE</button>
-<p>✨ Cofre especial: 100 monedas</p>
-<button onclick="chest(100)">ABRIR COFRE ESPECIAL</button>
-<p class="small">Los cofres de esta versión de prueba dan monedas como recompensa.</p>
-</div>
+<!-- AJUSTES -->
+<section id="settings" class="page">
+ <div class="panel">
+  <h1>⚙️ AJUSTES</h1>
+  <p>QUASTOR - Versión de prueba</p>
+  <button onclick="alert('¡Gracias por jugar a QUASTOR!')">Información del juego</button>
+  <button class="back" onclick="goHome()">⬅ VOLVER</button>
+ </div>
 </section>
 
-<section id="game">
-<div class="panel">
-<h2 id="gameTitle">PARTIDA</h2>
-<p id="gameDescription"></p>
-<div class="stat" id="gameStats"></div>
-<div id="gameActions"></div>
-<p id="gameMessage"></p>
-<button onclick="show('arena')">SALIR DE LA PARTIDA</button>
-</div>
+<!-- PARTIDA -->
+<section id="game" class="page">
+ <div class="panel">
+  <h1 id="gameTitle">PARTIDA</h1>
+  <p id="gameDescription"></p>
+  <div id="gameStats"></div>
+  <div id="gameActions"></div>
+  <p id="gameMessage"></p>
+  <button class="back" onclick="openPage('arena')">SALIR</button>
+ </div>
 </section>
 
 <script>
-let coins=Number(localStorage.getItem('quastorCoins')||100);
-let level=Number(localStorage.getItem('quastorLevel')||1);
-let soldiers=Number(localStorage.getItem('quastorSoldiers')||3);
-let game=null;
-let round=0,health=100,distance=0,energy=10,playerScore=0,enemyScore=0;
+let coins=Number(localStorage.getItem('qCoins')||100);
+let level=Number(localStorage.getItem('qLevel')||1);
+let soldiers=Number(localStorage.getItem('qSoldiers')||3);
+
+let game='',round=0,health=100,distance=0,energy=10;
+let playerScore=0,enemyScore=0;
 
 function save(){
- localStorage.setItem('quastorCoins',coins);
- localStorage.setItem('quastorLevel',level);
- localStorage.setItem('quastorSoldiers',soldiers);
+ localStorage.setItem('qCoins',coins);
+ localStorage.setItem('qLevel',level);
+ localStorage.setItem('qSoldiers',soldiers);
  update();
 }
+
 function update(){
- document.getElementById('coins').textContent=coins;
+ document.querySelectorAll('.coins').forEach(e=>e.textContent=coins);
  document.getElementById('level').textContent=level;
  document.getElementById('soldiers').textContent=soldiers;
+
  let castles=['🏚️','🏠','🏰','🏯','🏯','👑🏰'];
- let names=['Castillo en ruinas','Pequeña fortaleza','Castillo reconstruido','Gran fortaleza','Fortaleza real','Castillo legendario'];
+ let names=[
+  'Castillo en ruinas',
+  'Pequeña fortaleza',
+  'Castillo reconstruido',
+  'Gran fortaleza',
+  'Fortaleza real',
+  'Castillo legendario'
+ ];
  let i=Math.min(level-1,5);
  document.getElementById('castle').textContent=castles[i];
- document.getElementById('homeCastle').textContent=castles[i];
  document.getElementById('castleName').textContent=names[i];
 }
-function show(id){
- document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+
+function openPage(id){
+ document.getElementById('home').style.display='none';
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  update();
 }
+
+function goHome(){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('home').style.display='flex';
+ update();
+}
+
 function upgrade(){
  let price=level*50;
- if(coins<price){alert('No tienes suficientes monedas.');return;}
- coins-=price;level++;save();
- alert('¡Tu castillo ha mejorado! 🏰');
+ if(coins<price){
+  document.getElementById('kingdomMessage').textContent='No tienes suficientes monedas.';
+  return;
+ }
+ coins-=price;
+ level++;
+ save();
+ document.getElementById('kingdomMessage').textContent='¡Tu castillo ha mejorado! 🏰';
 }
+
 function recruit(){
- if(coins<20){alert('No tienes suficientes monedas.');return;}
- coins-=20;soldiers++;save();
- alert('¡Has reclutado un soldado! 🛡️');
+ if(coins<20){
+  document.getElementById('kingdomMessage').textContent='No tienes suficientes monedas.';
+  return;
+ }
+ coins-=20;
+ soldiers++;
+ save();
+ document.getElementById('kingdomMessage').textContent='¡Has reclutado un soldado!';
 }
+
 function chest(price){
- if(coins<price){alert('No tienes suficientes monedas.');return;}
+ if(coins<price){
+  document.getElementById('shopMessage').textContent='No tienes suficientes monedas.';
+  return;
+ }
  coins-=price;
  let reward=Math.floor(Math.random()*35)+15;
- coins+=reward;save();
- alert('¡Has abierto el cofre! Has conseguido '+reward+' monedas. 🎁');
+ coins+=reward;
+ save();
+ document.getElementById('shopMessage').textContent='¡Has conseguido '+reward+' monedas!';
 }
+
 function startGame(type){
- game=type;round=0;health=100;distance=0;energy=10;playerScore=0;enemyScore=0;
- show('game');
- let titles={strike:'🏆 STRIKE ARENA',titan:'🗿 TITÁN CLASH',turbo:'🏎️ TURBO CHAOS',island:'🏝️ LAST ISLAND'};
- let descriptions={
- strike:'Consigue 5 puntos antes que tu rival.',
- titan:'Tu equipo debe conseguir 5 puntos.',
- turbo:'Llega a 100 metros antes que tu rival. Pulsa acelerar.',
- island:'Sobrevive a seis rondas. Decide cómo afrontar cada una.'
+ game=type;
+ round=0;
+ health=100;
+ distance=0;
+ energy=10;
+ playerScore=0;
+ enemyScore=0;
+
+ openPage('game');
+
+ let titles={
+  strike:'🏆 STRIKE ARENA',
+  titan:'🗿 TITÁN CLASH',
+  turbo:'🏎️ TURBO CHAOS',
+  island:'🏝️ LAST ISLAND'
  };
+ let descriptions={
+  strike:'Consigue 5 puntos antes que tu rival.',
+  titan:'Tu equipo debe conseguir 5 puntos.',
+  turbo:'¡Llega a 100 metros antes que tu rival!',
+  island:'Sobrevive a seis rondas.'
+ };
+
  document.getElementById('gameTitle').textContent=titles[type];
  document.getElementById('gameDescription').textContent=descriptions[type];
- document.getElementById('gameMessage').textContent='¡La partida comienza!';
+ document.getElementById('gameMessage').textContent='¡Comienza la partida!';
  renderGame();
 }
+
+function addButton(label,fn){
+ let b=document.createElement('button');
+ b.textContent=label;
+ b.onclick=fn;
+ document.getElementById('gameActions').appendChild(b);
+}
+
 function renderGame(){
  let stats=document.getElementById('gameStats');
  let actions=document.getElementById('gameActions');
  actions.innerHTML='';
+
  if(game==='strike'||game==='titan'){
   stats.textContent='Tu equipo: '+playerScore+' | Rival: '+enemyScore;
-  addButton('⚔️ Atacar',()=>scoreTurn());
-  addButton('🛡️ Defender',()=>scoreTurn());
- }else if(game==='turbo'){
-  stats.textContent='Tu distancia: '+distance+' m | Rival: '+Math.min(100,round*13)+' m | Energía: '+energy;
-  addButton('🏎️ ACELERAR',()=>raceTurn());
-  addButton('🔋 RECUPERAR ENERGÍA',()=>{energy=Math.min(10,energy+3);round++;raceRival();});
- }else if(game==='island'){
+  addButton('⚔️ Atacar',scoreTurn);
+  addButton('🛡️ Defender',scoreTurn);
+ }
+
+ if(game==='turbo'){
+  stats.textContent='Distancia: '+distance+' m | Rival: '+Math.min(100,round*13)+' m | Energía: '+energy;
+  addButton('🏎️ ACELERAR',raceTurn);
+  addButton('🔋 RECUPERAR ENERGÍA',recover);
+ }
+
+ if(game==='island'){
   stats.textContent='Ronda: '+round+'/6 | Salud: '+health;
   addButton('🏕️ Buscar refugio',()=>islandTurn('shelter'));
   addButton('🍎 Buscar provisiones',()=>islandTurn('food'));
  }
 }
-function addButton(label,fn){
- let b=document.createElement('button');b.textContent=label;b.onclick=fn;
- document.getElementById('gameActions').appendChild(b);
-}
+
 function scoreTurn(){
  playerScore++;
- if(Math.random()<0.65)enemyScore++;
- if(playerScore>=5){finish(true,'¡Tu equipo ha ganado! 🏆');return;}
- if(enemyScore>=5){finish(false,'Tu rival ha ganado. ¡Inténtalo otra vez!');return;}
+ if(Math.random()<.65)enemyScore++;
+
+ if(playerScore>=5){
+  finish(true,'¡Tu equipo ha ganado! 🏆');
+  return;
+ }
+ if(enemyScore>=5){
+  finish(false,'Tu rival ha ganado. ¡Inténtalo otra vez!');
+  return;
+ }
  renderGame();
 }
-function raceRival(){round++;if(Math.random()<0.5)distance+=5;}
+
 function raceTurn(){
- if(energy<=0){document.getElementById('gameMessage').textContent='¡Te has quedado sin energía! Recupera fuerzas.';return;}
- distance+=20;energy-=2;round++;
+ if(energy<2){
+  document.getElementById('gameMessage').textContent='¡Necesitas recuperar energía!';
+  return;
+ }
+ distance+=20;
+ energy-=2;
+ round++;
  let rival=Math.min(100,round*13);
- document.getElementById('gameStats').textContent='Tu distancia: '+distance+' m | Rival: '+rival+' m | Energía: '+energy;
- if(distance>=100){finish(true,'¡Has ganado la carrera! 🏁');return;}
- if(rival>=100){finish(false,'Tu rival ha llegado antes.');return;}
+
+ if(distance>=100){
+  finish(true,'¡Has ganado la carrera! 🏁');
+  return;
+ }
+ if(rival>=100){
+  finish(false,'Tu rival ha llegado antes.');
+  return;
+ }
  renderGame();
 }
+
+function recover(){
+ energy=Math.min(10,energy+3);
+ round++;
+ renderGame();
+}
+
 function islandTurn(choice){
  round++;
  let danger=Math.floor(Math.random()*12)+5;
+
  if(choice==='food')health=Math.min(100,health+15);
  health-=danger;
- if(health<=0){finish(false,'No has conseguido sobrevivir a la isla.');return;}
- if(round>=6){finish(true,'¡Has sobrevivido a las seis rondas! 🏝️');return;}
- document.getElementById('gameMessage').textContent=choice==='food'?'Has encontrado provisiones, pero la isla sigue siendo peligrosa.':'Has encontrado refugio, pero debes continuar.';
+
+ if(health<=0){
+  finish(false,'No has sobrevivido a la isla.');
+  return;
+ }
+ if(round>=6){
+  finish(true,'¡Has sobrevivido a las seis rondas!');
+  return;
+ }
+
+ document.getElementById('gameMessage').textContent='¡La aventura continúa!';
  renderGame();
 }
+
 function finish(win,message){
- document.getElementById('gameMessage').textContent=message;
  document.getElementById('gameActions').innerHTML='';
- if(win){coins+=40;save();document.getElementById('gameMessage').textContent+=' ¡Has ganado 40 monedas!';}
- addButton('🔄 VOLVER A ARENA',()=>show('arena'));
+
+ if(win){
+  coins+=40;
+  save();
+  message+=' ¡Has ganado 40 monedas! 🪙';
+ }
+
+ document.getElementById('gameMessage').textContent=message;
+ addButton('🔄 VOLVER A ARENA',()=>openPage('arena'));
 }
+
 update();
 </script>
+
 </body>
 </html>
